@@ -1,5 +1,7 @@
 from fastapi import APIRouter
 from database import SessionLocal
+from fastapi import Depends
+from auth.oauth2 import verify_token
 
 from schemas.teacher_schema import TeacherCreate
 
@@ -10,7 +12,8 @@ from crud.teacher_crud import (
     delete_teacher
 )
 
-router = APIRouter()
+router = APIRouterrouter = APIRouter(dependencies=[Depends(verify_token)])
+
 
 
 @router.post("/teachers")

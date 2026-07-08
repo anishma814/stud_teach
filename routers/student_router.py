@@ -19,7 +19,7 @@ router = APIRouter()
 
 
 @router.post("/students")
-def add_student(student: StudentCreate):
+def add_student(student: StudentCreate,user:str=Depends(verify_token)):
 
     db = SessionLocal()
 
@@ -35,7 +35,7 @@ def all_students(user:str=Depends(verify_token)):
 
 
 @router.put("/students/{id}")
-def edit_student(id: int, student: StudentCreate):
+def edit_student(id: int, student: StudentCreate,user:str=Depends(verify_token)):
 
     db = SessionLocal()
 
@@ -43,7 +43,7 @@ def edit_student(id: int, student: StudentCreate):
 
 
 @router.delete("/students/{id}")
-def remove_student(id: int):
+def remove_student(id: int,user:str=Depends(verify_token)):
 
     db = SessionLocal()
 

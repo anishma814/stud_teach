@@ -29,7 +29,7 @@ def register(user: UserCreate):
     db = SessionLocal()
 
     hashed_pwd = hash_password(
-        user.password
+        user.password 
     )
 
     new_user = User(

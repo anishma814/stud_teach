@@ -28,4 +28,4 @@ def create_access_token(data: dict):
         algorithm=ALGORITHM
     )
 
-    return encoded_jwt
+    return encoded_jwt 
